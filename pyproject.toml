@@ -1,0 +1,28 @@
+# Configuración de herramientas (el proyecto se instala con requirements.txt).
+[project]
+name = "carom-orquestador-multiagente"
+version = "1.0.0"
+description = "CaroM - Pre-entrega 6: Orquestador multi-agente especializado (LangGraph)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agents", "config", "datos", "errores", "graph", "main", "orquestador", "sintesis", "state", "supervisor", "traza", "validacion", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["datos.py", "state.py", "config.py", "errores.py", "agents", "supervisor.py", "sintesis.py", "validacion.py", "graph.py", "orquestador.py", "traza.py", "main.py"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

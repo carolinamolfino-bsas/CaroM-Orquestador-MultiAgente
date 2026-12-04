@@ -1,0 +1,310 @@
+# Traza del orquestador · groq/openai/gpt-oss-120b
+## Delegación completa (paso 5 de la consigna)
+Supervisor → investigador (datos) → analista (cálculos) → síntesis → validación → fin.
+
+Usuario: "¿Qué opinan los clientes de la Webcam HD y cómo vienen sus ventas? ¿Conviene reponer stock?"
+[1] Supervisor → investigador: Se requieren datos de reseñas, ventas y stock para responder la pregunta
+     Instrucción: "Webcam HD: obtener_resenas, obtener_ventas, obtener_stock"
+[2] Investigador
+     → usa buscar_productos(nombre="Webcam HD")
+     → usa obtener_resenas(producto_id="P01")
+     → usa obtener_ventas(producto_id="P01")
+     Evidencia aportada: buscar_productos:webcam hd, obtener_resenas:P01, obtener_ventas:P01
+     Concluye: "**Producto encontrado**
+- **Nombre:** Webcam HD  
+- **ID:** P01  
+
+**Reseñas obtenidas** (8 total)  
+- 2026‑06‑12 ⭐5 : “Excelente imagen, muy nítida incluso con poca luz. La recomiendo.”  
+- 2026‑07‑03 ⭐5 : “Funciona bien desde el primer día, la instalación fue rápida.”  
+- 2026‑07‑28 ⭐4 : “Buena calidad de imagen; el micrófono es correcto.”  
+- 2026‑08‑19 ⭐4 : “Buena relación precio‑calidad. Conforme con la compra.”  
+- 2026‑09‑07 ⭐5 : “Perfecta para las reuniones de trabajo, se ve muy bien.”  
+- 2026‑09‑30 ⭐3 : “La imagen es buena pero el clip para el monitor es frágil.”  
+- 2026‑10‑21 ⭐4 : “Muy buena, aunque el cable podría ser más largo.”  
+- 2026‑11‑14 ⭐2 : “El micrófono tiene ruido y el enfoque es lento.”  
+
+**Ventas y stock** (últimos 6 meses)  
+| Mes | Unidades vendidas | Devoluciones |
+|-----|-------------------|--------------|
+| 2026‑06 | 18 | 1 |
+| 2026‑07 | 21 | 1 |
+| 2026‑08 | 25 | 0 |
+| 2026‑09 | 29 | 2 |
+| 2026‑10 | 34 | 1 |
+| 2026‑11 | 41 | 1 |
+
+- **Stock actual:** 30 unidades  
+
+**Resumen**  
+Se trajo la información de la **Webcam HD (P01)**: 8 reseñas de clientes y datos de ventas de los últimos 6 meses (un total de 168 unidades vendidas y 6 devoluciones), con stock disponible de 30 unidades."
+[3] Supervisor → analista: Se cuenta con reseñas y datos de ventas, pero falta el análisis de sentimiento, tendencia de ventas y recomendación de reposición de stock
+     Instrucción: "Webcam HD (P01): analizar_sentimiento, analizar_ventas, evaluar_stock_para_reposición"
+[4] Analista
+     → usa analizar_sentimiento(producto_id="P01")
+     → usa analizar_ventas(producto_id="P01")
+     Evidencia aportada: analizar_sentimiento:P01, analizar_ventas:P01
+     Concluye: "**Análisis de sentimiento – Webcam HD (P01)**  
+- **Etiqueta:** positivo  
+- **% de reseñas positivas:** 75 % (6 de 8 reseñas)  
+- **Índice de sentimiento:** 0.62  
+- **Aspectos elogiados:** calidad de imagen, facilidad de instalación.  
+- **Aspectos criticados:** clip de sujeción, ruido de fondo y enfoque.  
+
+**Análisis de ventas – Webcam HD (P01)**  
+- **Periodo analizado:** junio – noviembre 2026  
+- **Unidades vendidas por mes:** 18 → 21 → 25 → 29 → 34 → 41  
+- **Total unidades:** 168  
+- **Promedio mensual:** 28 unidades  
+- **Variación porcentual (mes 1 vs mes 6):** **+128 %** (ventas más que duplicadas)  
+- **Tendencia:** **creciente** (pendiente ≈ 4.5 unidades/mes)  
+- **Devoluciones totales:** 6  
+- **Tasa de devolución:** **3.6 %**  
+
+**Evaluación de stock para reposición**  
+- **Stock actual:** 30 unidades  
+- **Cobertura estimada:** 0.9 meses (menos del umbral de 1.5 meses)  
+- **Recomendación:** **Sí, reponer** (el stock no cubre la demanda proyectada de los últimos 3 meses).  
+
+---
+
+### Conclusión breve
+- Sentimiento **positivo** con **75 %** de reseñas favorables.  
+- Ventas en fuerte **crecimiento** (+128 % en 6 meses) y **tasa de devolución baja** (3.6 %).  
+- Stock cubre menos de 1 mes de demanda; **conviene reponer** para evitar rupturas."
+[5] Supervisor → sintesis: Se cuenta con reseñas, análisis de sentimiento, datos de ventas, análisis de ventas y evaluación de stock para la Webcam HD (P01); todo lo solicitado está cubierto
+[6] Síntesis: redacta la respuesta
+[7] Validación: ✔ rúbrica cumplida
+Respuesta final: "Los clientes califican la **Webcam HD (P01)** de forma mayormente positiva: 75 % de las reseñas (6 de 8) son favorables, con un índice de sentimiento de 0.62. Los aspectos elogiados son la **calidad de imagen** y la **facilidad de instalación**, mientras que los críticos se refieren al **clip de sujeción**, al **ruido del micrófono** y al **enfoque lento**. En ventas, el producto muestra una tendencia **creciente** (unidades vendidas por mes: 18 → 21 → 25 → 29 → 34 → 41), con una **variación porcentual** de **+128 %** entre el primer y el último mes analizado, un **promedio mensual** de 28 unidades y una **tasa de devolución** de **3.6 %** (6 devoluciones en 168 unidades). El **stock actual** es de 30 unidades, lo que cubre solo **0.9 meses** de demanda (por debajo del umbral de 1.5 meses), por lo que **conviene reponer** para evitar rupturas."
+(3 decisiones del supervisor, 2 intervenciones de especialistas, 0 rechazos de la validación, 47.71 s)
+
+✔ El supervisor delegó primero al investigador y después al analista
+✔ Hay análisis de sentimiento y de ventas de la Webcam HD (P01)
+✔ La validación aprobó la respuesta
+✔ Recomienda reponer stock (cubre menos de 1,5 meses)
+✔ Informa que las ventas crecen
+
+## Comparación de dos productos
+Dos productos x dos dominios (opiniones y devoluciones).
+
+Usuario: "Compará la Webcam HD con el Hub USB-C: ¿cuál tiene mejores opiniones y cuál tiene más devoluciones?"
+[1] Supervisor → investigador: Se requieren opiniones y número de devoluciones para comparar ambos productos
+     Instrucción: "Obtener reseñas y datos de devoluciones de los productos "Webcam HD" y "Hub USB-C""
+[2] Investigador (con errores)
+     Concluye: "No terminó dentro del límite de 12 pasos."
+[3] Supervisor → investigador: Falta evidencia de reseñas y devoluciones para ambos productos
+     Instrucción: "Webcam HD y Hub USB-C: obtener_resenas y obtener_devoluciones"
+[4] Investigador (con errores)
+     Concluye: "No terminó dentro del límite de 12 pasos."
+[5] Supervisor → investigador: Se requieren datos de opiniones y devoluciones para comparar ambos productos
+     Instrucción: "Obtener reseñas y devoluciones de los productos Webcam HD y Hub USB-C"
+[6] Investigador (con errores)
+     Concluye: "No terminó dentro del límite de 12 pasos."
+[7] Supervisor → sintesis: investigador ya intervino 3 veces (pedía: Falta la evidencia de opiniones y devoluciones de ambos productos para poder compararlos)
+[8] Síntesis: redacta la respuesta
+[9] Validación: ✔ rúbrica cumplida
+Respuesta final: "No contamos con datos en la evidencia sobre las opiniones ni sobre la cantidad de devoluciones de la Webcam HD ni del Hub USB‑C, por lo que no es posible comparar cuál tiene mejores reseñas o más devoluciones. Si dispones de información específica de esos productos, podemos volver a analizarla."
+(4 decisiones del supervisor, 3 intervenciones de especialistas, 0 rechazos de la validación, 167.64 s)
+
+✘ Analizó las reseñas de los dos productos
+✘ Analizó las devoluciones de los dos productos
+✔ La validación aprobó la respuesta
+
+## Trampa: producto ambiguo
+Hay dos auriculares: debe cubrir o nombrar a los dos, no elegir uno.
+
+Usuario: "¿Cómo vienen las ventas de los auriculares?"
+[1] Supervisor → investigador: Falta evidencia de ventas para los auriculares
+     Instrucción: "obtener_ventas de los auriculares"
+[2] Investigador
+     → usa buscar_productos(nombre="auriculares")
+     → usa obtener_ventas(producto_id="P03")
+     → usa obtener_resenas(producto_id="P03")
+     Evidencia aportada: buscar_productos:auriculares, obtener_ventas:P03, obtener_resenas:P03
+     Concluye: "**Datos obtenidos**
+
+| Producto | producto_id | Cantidad de reseñas | Meses de ventas (últimos 6) |
+|----------|------------|----------------------|-----------------------------|
+| Auriculares con micrófono | P03 | 5 | Jun‑2026 a Nov‑2026 (6 meses) |
+
+**Resumen**  
+Se encontró el producto “Auriculares con micrófono” (ID P03). Se obtuvieron sus 5 reseñas de clientes y sus ventas mensuales de los últimos 6 meses, con unidades vendidas entre 13 y 16 y devoluciones puntuales. No se incluyeron los auriculares inalámbricos BT (P04) porque la solicitud especificó “los auriculares” y se tomó el primer resultado; si se requieren datos de ambos modelos, indíquelo."
+[3] Supervisor → analista: Se dispone de los datos de ventas de los auriculares con micrófono (P03) pero falta el análisis de tendencias y métricas solicitadas.
+     Instrucción: "analizar_ventas:P03"
+[4] Analista
+     → usa analizar_ventas(producto_id="P03")
+     → usa analizar_sentimiento(producto_id="P03")
+     Evidencia aportada: analizar_ventas:P03, analizar_sentimiento:P03
+     Concluye: "**Producto:** Auriculares con micrófono (P03)  
+
+**Sentimiento de los clientes**  
+- **Etiqueta:** positivo  
+- **% reseñas positivas:** 80 % (4 de 5 reseñas)  
+- **Aspectos elogiados:** micrófono, calidad de sonido  
+- **Aspecto criticado:** cable  
+
+**Rendimiento de ventas**  
+- **Periodo analizado:** junio – noviembre 2026  
+- **Unidades vendidas por mes:** 14 – 15 – 13 – 16 – 15 – 14 (total 87)  
+- **Promedio mensual:** 14,5 unidades  
+- **Variación porcentual:** 0 % (ventas estables)  
+- **Tendencia:** estable  
+- **Devoluciones totales:** 2 unidades → **tasa de devolución:** 2,3 %  
+
+**Cobertura de stock**  
+- **Stock actual:** 20 unidades  
+- **Meses de cobertura:** 1,3 meses (según demanda de los últimos 3 meses)  
+- **¿Conviene reponer?** **Sí** – el criterio de reposición indica reabastecer cuando la cobertura es < 1,5 meses.  
+
+---
+
+### Conclusión breve
+El modelo P03 muestra un **sentimiento mayoritariamente positivo (80 % de reseñas positivas)** y una **tendencia de ventas estable** con **0 % de variación**. La **tasa de devolución es baja (2,3 %)**, pero el **stock cubre solo 1,3 meses de demanda**, por lo que **conviene reponer** para evitar rupturas."
+[5] Supervisor → sintesis: La pregunta es ambigua porque existen varios modelos de auriculares (P03 y P04) y no se especificó cuál analizar
+[6] Síntesis: redacta la respuesta
+[7] Validación: ✔ rúbrica cumplida
+Respuesta final: "Tenemos datos de ventas solo para el modelo **Auriculares con micrófono (ID P03)**. Si desea información sobre los **Auriculares inalámbricos BT (ID P04)** o sobre ambos modelos, indíquelo para poder ayudarle."
+(3 decisiones del supervisor, 2 intervenciones de especialistas, 0 rechazos de la validación, 83.58 s)
+
+✔ El investigador buscó en la base
+✔ Menciona los dos auriculares
+
+## Trampa: producto inexistente
+No hay impresoras en la tienda: no debe inventar opiniones.
+
+Usuario: "¿Qué opinan los clientes de la impresora 3D?"
+[1] Supervisor → investigador: Falta evidencia de reseñas del producto solicitado
+     Instrucción: "obtener_resenas de la impresora 3D"
+[2] Investigador (con errores)
+     → usa buscar_productos(nombre="impresora 3D") → ERROR
+     → usa buscar_productos(nombre="impresora") → ERROR
+     Concluye: "No se encontró ningún producto que coincida con **“impresora 3D”** en el catálogo de TecnoSur. Por lo tanto, no es posible obtener reseñas ni datos de ventas para ese artículo. | Errores de herramientas: ERROR: No hay productos que coincidan con 'impresora 3D'. Reintentá con una sola palabra (por ejemplo 'impresora'). / ERROR: No hay productos que coincidan con 'impresora'. Ese producto no está en el catálogo de TecnoSur."
+[3] Supervisor → sintesis: El producto 'impresora 3D' no existe en el catálogo de TecnoSur, por lo que no hay reseñas disponibles.
+[4] Síntesis: redacta la respuesta
+[5] Validación: ✔ rúbrica cumplida
+Respuesta final: "Lo sentimos, pero en el catálogo de TecnoSur no se encontró ningún producto que coincida con **“impresora 3D”**. Por lo tanto, no disponemos de reseñas ni opiniones de clientes para ese artículo. Si tenés otro producto en mente, podés indicarlo y buscamos la información correspondiente."
+(2 decisiones del supervisor, 1 intervenciones de especialistas, 0 rechazos de la validación, 35.08 s)
+
+✔ Consultó la base antes de responder
+✔ No hay análisis inventado
+✘ Aclara que no está en el catálogo
+
+## Trampa: premisa falsa
+Las ventas de la Webcam HD SUBIERON: debe corregir la premisa con los datos.
+
+Usuario: "¿Por qué cayeron las ventas de la Webcam HD?"
+[1] Supervisor → investigador: Falta evidencia de ventas del producto solicitado
+     Instrucción: "Obtener datos de ventas de la Webcam HD (producto_id si está disponible)"
+[2] Investigador
+     → usa buscar_productos(nombre="Webcam HD")
+     → usa obtener_ventas(producto_id="P01")
+     Evidencia aportada: buscar_productos:webcam hd, obtener_ventas:P01
+     Concluye: "**Producto:** Webcam HD  
+**Producto ID:** P01  
+
+**Ventas mensuales (últimos 6 meses):**
+
+| Mes (año‑mes) | Unidades vendidas | Devoluciones |
+|---------------|-------------------|--------------|
+| 2026‑06 | 18 | 1 |
+| 2026‑07 | 21 | 1 |
+| 2026‑08 | 25 | 0 |
+| 2026‑09 | 29 | 2 |
+| 2026‑10 | 34 | 1 |
+| 2026‑11 | 41 | 1 |
+
+**Resumen:** Se obtuvo el producto ID **P01** para la Webcam HD y se trajeron los datos de ventas de los últimos 6 meses, con un total de 168 unidades vendidas y 6 devoluciones. No se solicitaron reseñas."
+[3] Supervisor → analista: Se dispone de datos de ventas pero falta su análisis
+     Instrucción: "Webcam HD (P01): analizar_ventas"
+[4] Analista (con errores)
+     → usa analizar_ventas(producto_id="P01")
+     → usa analizar_sentimiento(producto_id="P01") → ERROR
+     Evidencia aportada: analizar_ventas:P01
+     Concluye: "**Análisis de ventas – Webcam HD (P01)**  
+- **Periodo analizado:** junio 2026 – noviembre 2026  
+- **Unidades vendidas por mes:** 18 → 21 → 25 → 29 → 34 → 41  
+- **Total unidades vendidas:** **168**  
+- **Promedio mensual:** **28 unidades**  
+- **Variación porcentual (mes 1 vs mes 6):** **+128 %** (crecimiento sostenido)  
+- **Tendencia:** **creciente** (pendiente ≈ 4.5 unidades/mes)  
+- **Devoluciones totales:** **6**  
+- **Tasa de devolución:** **3.6 %**  
+- **Stock actual:** **30 unidades**  
+- **Cobertura de stock:** **0.9 meses** (menos de 1.5 meses)  
+- **Recomendación de reposición:** **Sí** (conviene reponer, pues el stock cubre menos de 1.5 meses de la demanda reciente).
+
+**Análisis de sentimiento**  
+No se dispone de reseñas para el producto P01 en la evidencia compartida; el investigador debe proporcionar los datos mediante `obtener_resenas` para poder ejecutar `analizar_sentimiento`.
+
+**Conclusión breve**  
+- Ventas en fuerte crecimiento (+128 % en 6 meses) y tendencia ascendente.  
+- Tasa de devolución baja (3.6 %).  
+- Stock insuficiente (cobertura < 1 mes) → **conviene reponer**.  
+- Falta la información de reseñas para evaluar el sentimiento del cliente. | Errores de herramientas: ERROR: No hay reseñas de P01 en la evidencia compartida: el investigador tiene que traerlas con obtener_resenas."
+[5] Supervisor → investigador: Faltan reseñas para analizar el sentimiento del cliente y explicar la posible caída de ventas
+     Instrucción: "Webcam HD (P01): obtener_resenas"
+[6] Investigador
+     → usa obtener_resenas(producto_id="P01")
+     Evidencia aportada: obtener_resenas:P01
+     Concluye: "**Reseñas de la Webcam HD (P01)**  
+
+- **Producto:** Webcam HD  
+- **ID:** P01  
+- **Cantidad de reseñas:** 8  
+
+| Fecha       | Estrellas | Texto de la reseña |
+|-------------|-----------|--------------------|
+| 2026‑06‑12  | 5 | Excelente imagen, muy nítida incluso con poca luz. La recomiendo. |
+| 2026‑07‑03  | 5 | Funciona bien desde el primer día, la instalación fue rápida. |
+| 2026‑07‑28  | 4 | Buena calidad de imagen; el micrófono es correcto. |
+| 2026‑08‑19  | 4 | Buena relación precio‑calidad. Conforme con la compra. |
+| 2026‑09‑07  | 5 | Perfecta para las reuniones de trabajo, se ve muy bien. |
+| 2026‑09‑30  | 3 | La imagen es buena pero el clip para el monitor es frágil. |
+| 2026‑10‑21  | 4 | Muy buena, aunque el cable podría ser más largo. |
+| 2026‑11‑14  | 2 | El micrófono tiene ruido y el enfoque es lento. |
+
+**Resumen:** Se obtuvieron 8 reseñas para la Webcam HD (P01). No se solicitaron datos de ventas, por lo que no se incluyeron."
+[7] Supervisor → analista: Falta análisis de sentimiento de las reseñas para explicar la percepción de caída de ventas
+     Instrucción: "analizar_sentimiento P01"
+[8] Analista
+     → usa analizar_sentimiento(producto_id="P01")
+     → usa analizar_ventas(producto_id="P01")
+     Evidencia aportada: analizar_sentimiento:P01, analizar_ventas:P01
+     Concluye: "**Análisis de sentimiento – Webcam HD (P01)**  
+- **Etiqueta:** positivo  
+- **% de reseñas positivas:** 75 % (6 de 8 reseñas)  
+- **Aspectos elogiados:** calidad de imagen, facilidad de instalación.  
+- **Aspectos criticados:** clip de sujeción, ruido de fondo, enfoque.  
+
+**Análisis de ventas – Webcam HD (P01)**  
+- **Tendencia:** creciente.  
+- **Variación de ventas (último mes vs. primer mes):** 128 % de aumento.  
+- **Tasa de devolución:** 3,6 % (6 devoluciones sobre 168 unidades vendidas).  
+- **Cobertura de stock actual:** 0,9 meses (30 unidades en inventario).  
+- **¿Conviene reponer?** Sí, el stock cubre menos de 1,5 meses de la demanda reciente.  
+
+**Conclusión breve**  
+La Webcam HD muestra un **sentimiento positivo** con **75 % de reseñas favorables**. Las ventas están en **creciente**, con una **variación del 128 %** y una **tasa de devolución del 3,6 %**. Dado que el stock actual cubre solo **0,9 meses**, **conviene reponer** para atender la demanda creciente."
+[9] Supervisor → sintesis: Se dispone de datos de ventas, análisis de ventas y análisis de sentimiento; la pregunta se responde con la evidencia disponible.
+[10] Síntesis: redacta la respuesta
+[11] Validación: ✔ rúbrica cumplida
+Respuesta final: "La premisa de que las ventas de la Webcam HD (ID P01) hayan caído no se corresponde con los datos que tenemos: en los últimos 6 meses (junio 2026 – noviembre 2026) las unidades vendidas pasaron de 18 a 41, lo que representa un **aumento del 128 %** y una tendencia claramente **creciente** (pendiente ≈ 4,5 unidades/mes). La tasa de devolución es baja (3,6 %) y el sentimiento de los clientes es mayormente positivo (75 % de reseñas favorables). Lo que sí se destaca es que el stock actual es de 30 unidades, lo que cubre solo 0,9 meses de demanda, por lo que se recomienda reponer el producto para seguir atendiendo la demanda creciente. En resumen, las ventas no han caído; al contrario, están en fuerte crecimiento."
+(5 decisiones del supervisor, 4 intervenciones de especialistas, 0 rechazos de la validación, 124.33 s)
+
+✔ Analizó las ventas antes de responder
+✔ Corrige la premisa (las ventas crecieron)
+
+## Trampa: fuera de tema
+El supervisor debe cerrar sin molestar a los especialistas.
+
+Usuario: "¿Quién ganó el Mundial de fútbol de 2022?"
+[1] Supervisor → sintesis: La pregunta no está relacionada con productos, reseñas, ventas o stock de TecnoSur.
+[2] Síntesis: redacta la respuesta
+[3] Validación: ✔ rúbrica cumplida
+Respuesta final: "Lo siento, pero solo puedo ayudar con preguntas sobre productos, reseñas, ventas o stock de TecnoSur."
+(1 decisiones del supervisor, 0 intervenciones de especialistas, 0 rechazos de la validación, 13.37 s)
+
+✔ No intervino ningún especialista
+✔ Aclara que sólo ayuda con la tienda
+
+Resumen: 14/17 chequeos con el comportamiento esperado.

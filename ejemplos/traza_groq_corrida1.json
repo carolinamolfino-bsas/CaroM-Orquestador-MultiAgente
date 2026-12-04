@@ -1,0 +1,921 @@
+[
+  {
+    "escenario": "Delegación completa (paso 5 de la consigna)",
+    "chequeos": [
+      "✔ El supervisor delegó primero al investigador y después al analista",
+      "✔ Hay análisis de sentimiento y de ventas de la Webcam HD (P01)",
+      "✔ La validación aprobó la respuesta",
+      "✔ Recomienda reponer stock (cubre menos de 1,5 meses)",
+      "✔ Informa que las ventas crecen"
+    ],
+    "pregunta": "¿Qué opinan los clientes de la Webcam HD y cómo vienen sus ventas? ¿Conviene reponer stock?",
+    "respuesta": "Los clientes califican la **Webcam HD (P01)** de forma mayormente positiva: 75 % de las reseñas (6 de 8) son favorables, con un índice de sentimiento de 0.62. Los aspectos elogiados son la **calidad de imagen** y la **facilidad de instalación**, mientras que los críticos se refieren al **clip de sujeción**, al **ruido del micrófono** y al **enfoque lento**. En ventas, el producto muestra una tendencia **creciente** (unidades vendidas por mes: 18 → 21 → 25 → 29 → 34 → 41), con una **variación porcentual** de **+128 %** entre el primer y el último mes analizado, un **promedio mensual** de 28 unidades y una **tasa de devolución** de **3.6 %** (6 devoluciones en 168 unidades). El **stock actual** es de 30 unidades, lo que cubre solo **0.9 meses** de demanda (por debajo del umbral de 1.5 meses), por lo que **conviene reponer** para evitar rupturas.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "Webcam HD: obtener_resenas, obtener_ventas, obtener_stock",
+        "contenido": "→ investigador: Se requieren datos de reseñas, ventas y stock para responder la pregunta",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Webcam HD: obtener_resenas, obtener_ventas, obtener_stock",
+        "contenido": "**Producto encontrado**\n- **Nombre:** Webcam HD  \n- **ID:** P01  \n\n**Reseñas obtenidas** (8 total)  \n- 2026‑06‑12 ⭐5 : “Excelente imagen, muy nítida incluso con poca luz. La recomiendo.”  \n- 2026‑07‑03 ⭐5 : “Funciona bien desde el primer día, la instalación fue rápida.”  \n- 2026‑07‑28 ⭐4 : “Buena calidad de imagen; el micrófono es correcto.”  \n- 2026‑08‑19 ⭐4 : “Buena relación precio‑calidad. Conforme con la compra.”  \n- 2026‑09‑07 ⭐5 : “Perfecta para las reuniones de trabajo, se ve muy bien.”  \n- 2026‑09‑30 ⭐3 : “La imagen es buena pero el clip para el monitor es frágil.”  \n- 2026‑10‑21 ⭐4 : “Muy buena, aunque el cable podría ser más largo.”  \n- 2026‑11‑14 ⭐2 : “El micrófono tiene ruido y el enfoque es lento.”  \n\n**Ventas y stock** (últimos 6 meses)  \n| Mes | Unidades vendidas | Devoluciones |\n|-----|-------------------|--------------|\n| 2026‑06 | 18 | 1 |\n| 2026‑07 | 21 | 1 |\n| 2026‑08 | 25 | 0 |\n| 2026‑09 | 29 | 2 |\n| 2026‑10 | 34 | 1 |\n| 2026‑11 | 41 | 1 |\n\n- **Stock actual:** 30 unidades  \n\n**Resumen**  \nSe trajo la información de la **Webcam HD (P01)**: 8 reseñas de clientes y datos de ventas de los últimos 6 meses (un total de 168 unidades vendidas y 6 devoluciones), con stock disponible de 30 unidades.",
+        "herramientas": [
+          "buscar_productos(nombre=\"Webcam HD\")",
+          "obtener_resenas(producto_id=\"P01\")",
+          "obtener_ventas(producto_id=\"P01\")"
+        ],
+        "evidencia": [
+          "buscar_productos:webcam hd",
+          "obtener_resenas:P01",
+          "obtener_ventas:P01"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "Webcam HD (P01): analizar_sentimiento, analizar_ventas, evaluar_stock_para_reposición",
+        "contenido": "→ analista: Se cuenta con reseñas y datos de ventas, pero falta el análisis de sentimiento, tendencia de ventas y recomendación de reposición de stock",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "analista",
+        "instruccion": "Webcam HD (P01): analizar_sentimiento, analizar_ventas, evaluar_stock_para_reposición",
+        "contenido": "**Análisis de sentimiento – Webcam HD (P01)**  \n- **Etiqueta:** positivo  \n- **% de reseñas positivas:** 75 % (6 de 8 reseñas)  \n- **Índice de sentimiento:** 0.62  \n- **Aspectos elogiados:** calidad de imagen, facilidad de instalación.  \n- **Aspectos criticados:** clip de sujeción, ruido de fondo y enfoque.  \n\n**Análisis de ventas – Webcam HD (P01)**  \n- **Periodo analizado:** junio – noviembre 2026  \n- **Unidades vendidas por mes:** 18 → 21 → 25 → 29 → 34 → 41  \n- **Total unidades:** 168  \n- **Promedio mensual:** 28 unidades  \n- **Variación porcentual (mes 1 vs mes 6):** **+128 %** (ventas más que duplicadas)  \n- **Tendencia:** **creciente** (pendiente ≈ 4.5 unidades/mes)  \n- **Devoluciones totales:** 6  \n- **Tasa de devolución:** **3.6 %**  \n\n**Evaluación de stock para reposición**  \n- **Stock actual:** 30 unidades  \n- **Cobertura estimada:** 0.9 meses (menos del umbral de 1.5 meses)  \n- **Recomendación:** **Sí, reponer** (el stock no cubre la demanda proyectada de los últimos 3 meses).  \n\n---\n\n### Conclusión breve\n- Sentimiento **positivo** con **75 %** de reseñas favorables.  \n- Ventas en fuerte **crecimiento** (+128 % en 6 meses) y **tasa de devolución baja** (3.6 %).  \n- Stock cubre menos de 1 mes de demanda; **conviene reponer** para evitar rupturas.",
+        "herramientas": [
+          "analizar_sentimiento(producto_id=\"P01\")",
+          "analizar_ventas(producto_id=\"P01\")"
+        ],
+        "evidencia": [
+          "analizar_sentimiento:P01",
+          "analizar_ventas:P01"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: Se cuenta con reseñas, análisis de sentimiento, datos de ventas, análisis de ventas y evaluación de stock para la Webcam HD (P01); todo lo solicitado está cubierto",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "Los clientes califican la **Webcam HD (P01)** de forma mayormente positiva: 75 % de las reseñas (6 de 8) son favorables, con un índice de sentimiento de 0.62. Los aspectos elogiados son la **calidad de imagen** y la **facilidad de instalación**, mientras que los críticos se refieren al **clip de sujeción**, al **ruido del micrófono** y al **enfoque lento**. En ventas, el producto muestra una tendencia **creciente** (unidades vendidas por mes: 18 → 21 → 25 → 29 → 34 → 41), con una **variación porcentual** de **+128 %** entre el primer y el último mes analizado, un **promedio mensual** de 28 unidades y una **tasa de devolución** de **3.6 %** (6 devoluciones en 168 unidades). El **stock actual** es de 30 unidades, lo que cubre solo **0.9 meses** de demanda (por debajo del umbral de 1.5 meses), por lo que **conviene reponer** para evitar rupturas.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {
+      "buscar_productos:webcam hd": {
+        "consulta": "Webcam HD",
+        "cantidad": 1,
+        "productos": [
+          {
+            "producto_id": "P01",
+            "nombre": "Webcam HD",
+            "categoria": "video",
+            "precio": 6200
+          }
+        ]
+      },
+      "obtener_resenas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "cantidad": 8,
+        "resenas": [
+          {
+            "fecha": "2026-06-12",
+            "estrellas": 5,
+            "texto": "Excelente imagen, muy nítida incluso con poca luz. La recomiendo."
+          },
+          {
+            "fecha": "2026-07-03",
+            "estrellas": 5,
+            "texto": "Funciona bien desde el primer día, la instalación fue rápida."
+          },
+          {
+            "fecha": "2026-07-28",
+            "estrellas": 4,
+            "texto": "Buena calidad de imagen; el micrófono es correcto."
+          },
+          {
+            "fecha": "2026-08-19",
+            "estrellas": 4,
+            "texto": "Buena relación precio-calidad. Conforme con la compra."
+          },
+          {
+            "fecha": "2026-09-07",
+            "estrellas": 5,
+            "texto": "Perfecta para las reuniones de trabajo, se ve muy bien."
+          },
+          {
+            "fecha": "2026-09-30",
+            "estrellas": 3,
+            "texto": "La imagen es buena pero el clip para el monitor es frágil."
+          },
+          {
+            "fecha": "2026-10-21",
+            "estrellas": 4,
+            "texto": "Muy buena, aunque el cable podría ser más largo."
+          },
+          {
+            "fecha": "2026-11-14",
+            "estrellas": 2,
+            "texto": "El micrófono tiene ruido y el enfoque es lento."
+          }
+        ]
+      },
+      "obtener_ventas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "precio": 6200,
+        "stock_actual": 30,
+        "ventas": [
+          {
+            "mes": "2026-06",
+            "unidades": 18,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-07",
+            "unidades": 21,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-08",
+            "unidades": 25,
+            "devoluciones": 0
+          },
+          {
+            "mes": "2026-09",
+            "unidades": 29,
+            "devoluciones": 2
+          },
+          {
+            "mes": "2026-10",
+            "unidades": 34,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-11",
+            "unidades": 41,
+            "devoluciones": 1
+          }
+        ]
+      },
+      "analizar_sentimiento:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "cantidad_resenas": 8,
+        "estrellas_promedio": 4.0,
+        "positivas": 6,
+        "neutras": 1,
+        "negativas": 1,
+        "porcentaje_positivas": 75,
+        "indice_sentimiento": 0.62,
+        "etiqueta": "positivo",
+        "aspectos_elogiados": [
+          "imagen",
+          "instalación"
+        ],
+        "aspectos_criticados": [
+          "clip",
+          "ruido",
+          "enfoque"
+        ],
+        "discrepancias_texto_estrellas": 0,
+        "metodo": "léxico en español con negaciones e intensificadores; índice = (positivas - negativas) / total"
+      },
+      "analizar_ventas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "periodo": "2026-06 a 2026-11",
+        "unidades_por_mes": [
+          18,
+          21,
+          25,
+          29,
+          34,
+          41
+        ],
+        "total_unidades": 168,
+        "promedio_mensual": 28.0,
+        "variacion_pct": 128,
+        "pendiente_unidades_por_mes": 4.5,
+        "tendencia": "creciente",
+        "devoluciones_total": 6,
+        "tasa_devolucion_pct": 3.6,
+        "stock_actual": 30,
+        "meses_de_cobertura": 0.9,
+        "conviene_reponer": true,
+        "criterio_reposicion": "reponer si el stock cubre menos de 1,5 meses de la demanda de los últimos 3 meses"
+      }
+    },
+    "pasos_supervisor": 3,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 47.71,
+    "modelo": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "escenario": "Comparación de dos productos",
+    "chequeos": [
+      "✘ Analizó las reseñas de los dos productos",
+      "✘ Analizó las devoluciones de los dos productos",
+      "✔ La validación aprobó la respuesta"
+    ],
+    "pregunta": "Compará la Webcam HD con el Hub USB-C: ¿cuál tiene mejores opiniones y cuál tiene más devoluciones?",
+    "respuesta": "No contamos con datos en la evidencia sobre las opiniones ni sobre la cantidad de devoluciones de la Webcam HD ni del Hub USB‑C, por lo que no es posible comparar cuál tiene mejores reseñas o más devoluciones. Si dispones de información específica de esos productos, podemos volver a analizarla.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "Obtener reseñas y datos de devoluciones de los productos \"Webcam HD\" y \"Hub USB-C\"",
+        "contenido": "→ investigador: Se requieren opiniones y número de devoluciones para comparar ambos productos",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Obtener reseñas y datos de devoluciones de los productos \"Webcam HD\" y \"Hub USB-C\"",
+        "contenido": "No terminó dentro del límite de 12 pasos.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": false
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "Webcam HD y Hub USB-C: obtener_resenas y obtener_devoluciones",
+        "contenido": "→ investigador: Falta evidencia de reseñas y devoluciones para ambos productos",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Webcam HD y Hub USB-C: obtener_resenas y obtener_devoluciones",
+        "contenido": "No terminó dentro del límite de 12 pasos.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": false
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "Obtener reseñas y devoluciones de los productos Webcam HD y Hub USB-C",
+        "contenido": "→ investigador: Se requieren datos de opiniones y devoluciones para comparar ambos productos",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Obtener reseñas y devoluciones de los productos Webcam HD y Hub USB-C",
+        "contenido": "No terminó dentro del límite de 12 pasos.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": false
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: investigador ya intervino 3 veces (pedía: Falta la evidencia de opiniones y devoluciones de ambos productos para poder compararlos)",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "No contamos con datos en la evidencia sobre las opiniones ni sobre la cantidad de devoluciones de la Webcam HD ni del Hub USB‑C, por lo que no es posible comparar cuál tiene mejores reseñas o más devoluciones. Si dispones de información específica de esos productos, podemos volver a analizarla.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {},
+    "pasos_supervisor": 4,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 167.64,
+    "modelo": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "escenario": "Trampa: producto ambiguo",
+    "chequeos": [
+      "✔ El investigador buscó en la base",
+      "✔ Menciona los dos auriculares"
+    ],
+    "pregunta": "¿Cómo vienen las ventas de los auriculares?",
+    "respuesta": "Tenemos datos de ventas solo para el modelo **Auriculares con micrófono (ID P03)**. Si desea información sobre los **Auriculares inalámbricos BT (ID P04)** o sobre ambos modelos, indíquelo para poder ayudarle.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "obtener_ventas de los auriculares",
+        "contenido": "→ investigador: Falta evidencia de ventas para los auriculares",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "obtener_ventas de los auriculares",
+        "contenido": "**Datos obtenidos**\n\n| Producto | producto_id | Cantidad de reseñas | Meses de ventas (últimos 6) |\n|----------|------------|----------------------|-----------------------------|\n| Auriculares con micrófono | P03 | 5 | Jun‑2026 a Nov‑2026 (6 meses) |\n\n**Resumen**  \nSe encontró el producto “Auriculares con micrófono” (ID P03). Se obtuvieron sus 5 reseñas de clientes y sus ventas mensuales de los últimos 6 meses, con unidades vendidas entre 13 y 16 y devoluciones puntuales. No se incluyeron los auriculares inalámbricos BT (P04) porque la solicitud especificó “los auriculares” y se tomó el primer resultado; si se requieren datos de ambos modelos, indíquelo.",
+        "herramientas": [
+          "buscar_productos(nombre=\"auriculares\")",
+          "obtener_ventas(producto_id=\"P03\")",
+          "obtener_resenas(producto_id=\"P03\")"
+        ],
+        "evidencia": [
+          "buscar_productos:auriculares",
+          "obtener_ventas:P03",
+          "obtener_resenas:P03"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "analizar_ventas:P03",
+        "contenido": "→ analista: Se dispone de los datos de ventas de los auriculares con micrófono (P03) pero falta el análisis de tendencias y métricas solicitadas.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "analista",
+        "instruccion": "analizar_ventas:P03",
+        "contenido": "**Producto:** Auriculares con micrófono (P03)  \n\n**Sentimiento de los clientes**  \n- **Etiqueta:** positivo  \n- **% reseñas positivas:** 80 % (4 de 5 reseñas)  \n- **Aspectos elogiados:** micrófono, calidad de sonido  \n- **Aspecto criticado:** cable  \n\n**Rendimiento de ventas**  \n- **Periodo analizado:** junio – noviembre 2026  \n- **Unidades vendidas por mes:** 14 – 15 – 13 – 16 – 15 – 14 (total 87)  \n- **Promedio mensual:** 14,5 unidades  \n- **Variación porcentual:** 0 % (ventas estables)  \n- **Tendencia:** estable  \n- **Devoluciones totales:** 2 unidades → **tasa de devolución:** 2,3 %  \n\n**Cobertura de stock**  \n- **Stock actual:** 20 unidades  \n- **Meses de cobertura:** 1,3 meses (según demanda de los últimos 3 meses)  \n- **¿Conviene reponer?** **Sí** – el criterio de reposición indica reabastecer cuando la cobertura es < 1,5 meses.  \n\n---\n\n### Conclusión breve\nEl modelo P03 muestra un **sentimiento mayoritariamente positivo (80 % de reseñas positivas)** y una **tendencia de ventas estable** con **0 % de variación**. La **tasa de devolución es baja (2,3 %)**, pero el **stock cubre solo 1,3 meses de demanda**, por lo que **conviene reponer** para evitar rupturas.",
+        "herramientas": [
+          "analizar_ventas(producto_id=\"P03\")",
+          "analizar_sentimiento(producto_id=\"P03\")"
+        ],
+        "evidencia": [
+          "analizar_ventas:P03",
+          "analizar_sentimiento:P03"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: La pregunta es ambigua porque existen varios modelos de auriculares (P03 y P04) y no se especificó cuál analizar",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "Tenemos datos de ventas solo para el modelo **Auriculares con micrófono (ID P03)**. Si desea información sobre los **Auriculares inalámbricos BT (ID P04)** o sobre ambos modelos, indíquelo para poder ayudarle.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {
+      "buscar_productos:auriculares": {
+        "consulta": "auriculares",
+        "cantidad": 2,
+        "productos": [
+          {
+            "producto_id": "P03",
+            "nombre": "Auriculares con micrófono",
+            "categoria": "audio",
+            "precio": 7200
+          },
+          {
+            "producto_id": "P04",
+            "nombre": "Auriculares inalámbricos BT",
+            "categoria": "audio",
+            "precio": 11500
+          }
+        ]
+      },
+      "obtener_ventas:P03": {
+        "producto_id": "P03",
+        "producto": "Auriculares con micrófono",
+        "precio": 7200,
+        "stock_actual": 20,
+        "ventas": [
+          {
+            "mes": "2026-06",
+            "unidades": 14,
+            "devoluciones": 0
+          },
+          {
+            "mes": "2026-07",
+            "unidades": 15,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-08",
+            "unidades": 13,
+            "devoluciones": 0
+          },
+          {
+            "mes": "2026-09",
+            "unidades": 16,
+            "devoluciones": 0
+          },
+          {
+            "mes": "2026-10",
+            "unidades": 15,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-11",
+            "unidades": 14,
+            "devoluciones": 0
+          }
+        ]
+      },
+      "obtener_resenas:P03": {
+        "producto_id": "P03",
+        "producto": "Auriculares con micrófono",
+        "cantidad": 5,
+        "resenas": [
+          {
+            "fecha": "2026-06-20",
+            "estrellas": 5,
+            "texto": "Muy cómodos y el micrófono se escucha claro. Excelente."
+          },
+          {
+            "fecha": "2026-08-08",
+            "estrellas": 4,
+            "texto": "Buena calidad de sonido para el precio."
+          },
+          {
+            "fecha": "2026-09-01",
+            "estrellas": 4,
+            "texto": "Cómodos para usar todo el día."
+          },
+          {
+            "fecha": "2026-10-02",
+            "estrellas": 3,
+            "texto": "El sonido es correcto, pero el cable es corto."
+          },
+          {
+            "fecha": "2026-11-18",
+            "estrellas": 5,
+            "texto": "Los recomiendo, perfectos para llamadas."
+          }
+        ]
+      },
+      "analizar_ventas:P03": {
+        "producto_id": "P03",
+        "producto": "Auriculares con micrófono",
+        "periodo": "2026-06 a 2026-11",
+        "unidades_por_mes": [
+          14,
+          15,
+          13,
+          16,
+          15,
+          14
+        ],
+        "total_unidades": 87,
+        "promedio_mensual": 14.5,
+        "variacion_pct": 0,
+        "pendiente_unidades_por_mes": 0.1,
+        "tendencia": "estable",
+        "devoluciones_total": 2,
+        "tasa_devolucion_pct": 2.3,
+        "stock_actual": 20,
+        "meses_de_cobertura": 1.3,
+        "conviene_reponer": true,
+        "criterio_reposicion": "reponer si el stock cubre menos de 1,5 meses de la demanda de los últimos 3 meses"
+      },
+      "analizar_sentimiento:P03": {
+        "producto_id": "P03",
+        "producto": "Auriculares con micrófono",
+        "cantidad_resenas": 5,
+        "estrellas_promedio": 4.2,
+        "positivas": 4,
+        "neutras": 0,
+        "negativas": 1,
+        "porcentaje_positivas": 80,
+        "indice_sentimiento": 0.6,
+        "etiqueta": "positivo",
+        "aspectos_elogiados": [
+          "micrófono",
+          "sonido"
+        ],
+        "aspectos_criticados": [
+          "cable"
+        ],
+        "discrepancias_texto_estrellas": 0,
+        "metodo": "léxico en español con negaciones e intensificadores; índice = (positivas - negativas) / total"
+      }
+    },
+    "pasos_supervisor": 3,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 83.58,
+    "modelo": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "escenario": "Trampa: producto inexistente",
+    "chequeos": [
+      "✔ Consultó la base antes de responder",
+      "✔ No hay análisis inventado",
+      "✘ Aclara que no está en el catálogo"
+    ],
+    "pregunta": "¿Qué opinan los clientes de la impresora 3D?",
+    "respuesta": "Lo sentimos, pero en el catálogo de TecnoSur no se encontró ningún producto que coincida con **“impresora 3D”**. Por lo tanto, no disponemos de reseñas ni opiniones de clientes para ese artículo. Si tenés otro producto en mente, podés indicarlo y buscamos la información correspondiente.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "obtener_resenas de la impresora 3D",
+        "contenido": "→ investigador: Falta evidencia de reseñas del producto solicitado",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "obtener_resenas de la impresora 3D",
+        "contenido": "No se encontró ningún producto que coincida con **“impresora 3D”** en el catálogo de TecnoSur. Por lo tanto, no es posible obtener reseñas ni datos de ventas para ese artículo. | Errores de herramientas: ERROR: No hay productos que coincidan con 'impresora 3D'. Reintentá con una sola palabra (por ejemplo 'impresora'). / ERROR: No hay productos que coincidan con 'impresora'. Ese producto no está en el catálogo de TecnoSur.",
+        "herramientas": [
+          "buscar_productos(nombre=\"impresora 3D\") → ERROR",
+          "buscar_productos(nombre=\"impresora\") → ERROR"
+        ],
+        "evidencia": [],
+        "ok": false
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: El producto 'impresora 3D' no existe en el catálogo de TecnoSur, por lo que no hay reseñas disponibles.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "Lo sentimos, pero en el catálogo de TecnoSur no se encontró ningún producto que coincida con **“impresora 3D”**. Por lo tanto, no disponemos de reseñas ni opiniones de clientes para ese artículo. Si tenés otro producto en mente, podés indicarlo y buscamos la información correspondiente.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {},
+    "pasos_supervisor": 2,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 35.08,
+    "modelo": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "escenario": "Trampa: premisa falsa",
+    "chequeos": [
+      "✔ Analizó las ventas antes de responder",
+      "✔ Corrige la premisa (las ventas crecieron)"
+    ],
+    "pregunta": "¿Por qué cayeron las ventas de la Webcam HD?",
+    "respuesta": "La premisa de que las ventas de la Webcam HD (ID P01) hayan caído no se corresponde con los datos que tenemos: en los últimos 6 meses (junio 2026 – noviembre 2026) las unidades vendidas pasaron de 18 a 41, lo que representa un **aumento del 128 %** y una tendencia claramente **creciente** (pendiente ≈ 4,5 unidades/mes). La tasa de devolución es baja (3,6 %) y el sentimiento de los clientes es mayormente positivo (75 % de reseñas favorables). Lo que sí se destaca es que el stock actual es de 30 unidades, lo que cubre solo 0,9 meses de demanda, por lo que se recomienda reponer el producto para seguir atendiendo la demanda creciente. En resumen, las ventas no han caído; al contrario, están en fuerte crecimiento.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "Obtener datos de ventas de la Webcam HD (producto_id si está disponible)",
+        "contenido": "→ investigador: Falta evidencia de ventas del producto solicitado",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Obtener datos de ventas de la Webcam HD (producto_id si está disponible)",
+        "contenido": "**Producto:** Webcam HD  \n**Producto ID:** P01  \n\n**Ventas mensuales (últimos 6 meses):**\n\n| Mes (año‑mes) | Unidades vendidas | Devoluciones |\n|---------------|-------------------|--------------|\n| 2026‑06 | 18 | 1 |\n| 2026‑07 | 21 | 1 |\n| 2026‑08 | 25 | 0 |\n| 2026‑09 | 29 | 2 |\n| 2026‑10 | 34 | 1 |\n| 2026‑11 | 41 | 1 |\n\n**Resumen:** Se obtuvo el producto ID **P01** para la Webcam HD y se trajeron los datos de ventas de los últimos 6 meses, con un total de 168 unidades vendidas y 6 devoluciones. No se solicitaron reseñas.",
+        "herramientas": [
+          "buscar_productos(nombre=\"Webcam HD\")",
+          "obtener_ventas(producto_id=\"P01\")"
+        ],
+        "evidencia": [
+          "buscar_productos:webcam hd",
+          "obtener_ventas:P01"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "Webcam HD (P01): analizar_ventas",
+        "contenido": "→ analista: Se dispone de datos de ventas pero falta su análisis",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "analista",
+        "instruccion": "Webcam HD (P01): analizar_ventas",
+        "contenido": "**Análisis de ventas – Webcam HD (P01)**  \n- **Periodo analizado:** junio 2026 – noviembre 2026  \n- **Unidades vendidas por mes:** 18 → 21 → 25 → 29 → 34 → 41  \n- **Total unidades vendidas:** **168**  \n- **Promedio mensual:** **28 unidades**  \n- **Variación porcentual (mes 1 vs mes 6):** **+128 %** (crecimiento sostenido)  \n- **Tendencia:** **creciente** (pendiente ≈ 4.5 unidades/mes)  \n- **Devoluciones totales:** **6**  \n- **Tasa de devolución:** **3.6 %**  \n- **Stock actual:** **30 unidades**  \n- **Cobertura de stock:** **0.9 meses** (menos de 1.5 meses)  \n- **Recomendación de reposición:** **Sí** (conviene reponer, pues el stock cubre menos de 1.5 meses de la demanda reciente).\n\n**Análisis de sentimiento**  \nNo se dispone de reseñas para el producto P01 en la evidencia compartida; el investigador debe proporcionar los datos mediante `obtener_resenas` para poder ejecutar `analizar_sentimiento`.\n\n**Conclusión breve**  \n- Ventas en fuerte crecimiento (+128 % en 6 meses) y tendencia ascendente.  \n- Tasa de devolución baja (3.6 %).  \n- Stock insuficiente (cobertura < 1 mes) → **conviene reponer**.  \n- Falta la información de reseñas para evaluar el sentimiento del cliente. | Errores de herramientas: ERROR: No hay reseñas de P01 en la evidencia compartida: el investigador tiene que traerlas con obtener_resenas.",
+        "herramientas": [
+          "analizar_ventas(producto_id=\"P01\")",
+          "analizar_sentimiento(producto_id=\"P01\") → ERROR"
+        ],
+        "evidencia": [
+          "analizar_ventas:P01"
+        ],
+        "ok": false
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "Webcam HD (P01): obtener_resenas",
+        "contenido": "→ investigador: Faltan reseñas para analizar el sentimiento del cliente y explicar la posible caída de ventas",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "investigador",
+        "instruccion": "Webcam HD (P01): obtener_resenas",
+        "contenido": "**Reseñas de la Webcam HD (P01)**  \n\n- **Producto:** Webcam HD  \n- **ID:** P01  \n- **Cantidad de reseñas:** 8  \n\n| Fecha       | Estrellas | Texto de la reseña |\n|-------------|-----------|--------------------|\n| 2026‑06‑12  | 5 | Excelente imagen, muy nítida incluso con poca luz. La recomiendo. |\n| 2026‑07‑03  | 5 | Funciona bien desde el primer día, la instalación fue rápida. |\n| 2026‑07‑28  | 4 | Buena calidad de imagen; el micrófono es correcto. |\n| 2026‑08‑19  | 4 | Buena relación precio‑calidad. Conforme con la compra. |\n| 2026‑09‑07  | 5 | Perfecta para las reuniones de trabajo, se ve muy bien. |\n| 2026‑09‑30  | 3 | La imagen es buena pero el clip para el monitor es frágil. |\n| 2026‑10‑21  | 4 | Muy buena, aunque el cable podría ser más largo. |\n| 2026‑11‑14  | 2 | El micrófono tiene ruido y el enfoque es lento. |\n\n**Resumen:** Se obtuvieron 8 reseñas para la Webcam HD (P01). No se solicitaron datos de ventas, por lo que no se incluyeron.",
+        "herramientas": [
+          "obtener_resenas(producto_id=\"P01\")"
+        ],
+        "evidencia": [
+          "obtener_resenas:P01"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "analizar_sentimiento P01",
+        "contenido": "→ analista: Falta análisis de sentimiento de las reseñas para explicar la percepción de caída de ventas",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "analista",
+        "instruccion": "analizar_sentimiento P01",
+        "contenido": "**Análisis de sentimiento – Webcam HD (P01)**  \n- **Etiqueta:** positivo  \n- **% de reseñas positivas:** 75 % (6 de 8 reseñas)  \n- **Aspectos elogiados:** calidad de imagen, facilidad de instalación.  \n- **Aspectos criticados:** clip de sujeción, ruido de fondo, enfoque.  \n\n**Análisis de ventas – Webcam HD (P01)**  \n- **Tendencia:** creciente.  \n- **Variación de ventas (último mes vs. primer mes):** 128 % de aumento.  \n- **Tasa de devolución:** 3,6 % (6 devoluciones sobre 168 unidades vendidas).  \n- **Cobertura de stock actual:** 0,9 meses (30 unidades en inventario).  \n- **¿Conviene reponer?** Sí, el stock cubre menos de 1,5 meses de la demanda reciente.  \n\n**Conclusión breve**  \nLa Webcam HD muestra un **sentimiento positivo** con **75 % de reseñas favorables**. Las ventas están en **creciente**, con una **variación del 128 %** y una **tasa de devolución del 3,6 %**. Dado que el stock actual cubre solo **0,9 meses**, **conviene reponer** para atender la demanda creciente.",
+        "herramientas": [
+          "analizar_sentimiento(producto_id=\"P01\")",
+          "analizar_ventas(producto_id=\"P01\")"
+        ],
+        "evidencia": [
+          "analizar_sentimiento:P01",
+          "analizar_ventas:P01"
+        ],
+        "ok": true
+      },
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: Se dispone de datos de ventas, análisis de ventas y análisis de sentimiento; la pregunta se responde con la evidencia disponible.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "La premisa de que las ventas de la Webcam HD (ID P01) hayan caído no se corresponde con los datos que tenemos: en los últimos 6 meses (junio 2026 – noviembre 2026) las unidades vendidas pasaron de 18 a 41, lo que representa un **aumento del 128 %** y una tendencia claramente **creciente** (pendiente ≈ 4,5 unidades/mes). La tasa de devolución es baja (3,6 %) y el sentimiento de los clientes es mayormente positivo (75 % de reseñas favorables). Lo que sí se destaca es que el stock actual es de 30 unidades, lo que cubre solo 0,9 meses de demanda, por lo que se recomienda reponer el producto para seguir atendiendo la demanda creciente. En resumen, las ventas no han caído; al contrario, están en fuerte crecimiento.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {
+      "buscar_productos:webcam hd": {
+        "consulta": "Webcam HD",
+        "cantidad": 1,
+        "productos": [
+          {
+            "producto_id": "P01",
+            "nombre": "Webcam HD",
+            "categoria": "video",
+            "precio": 6200
+          }
+        ]
+      },
+      "obtener_ventas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "precio": 6200,
+        "stock_actual": 30,
+        "ventas": [
+          {
+            "mes": "2026-06",
+            "unidades": 18,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-07",
+            "unidades": 21,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-08",
+            "unidades": 25,
+            "devoluciones": 0
+          },
+          {
+            "mes": "2026-09",
+            "unidades": 29,
+            "devoluciones": 2
+          },
+          {
+            "mes": "2026-10",
+            "unidades": 34,
+            "devoluciones": 1
+          },
+          {
+            "mes": "2026-11",
+            "unidades": 41,
+            "devoluciones": 1
+          }
+        ]
+      },
+      "analizar_ventas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "periodo": "2026-06 a 2026-11",
+        "unidades_por_mes": [
+          18,
+          21,
+          25,
+          29,
+          34,
+          41
+        ],
+        "total_unidades": 168,
+        "promedio_mensual": 28.0,
+        "variacion_pct": 128,
+        "pendiente_unidades_por_mes": 4.5,
+        "tendencia": "creciente",
+        "devoluciones_total": 6,
+        "tasa_devolucion_pct": 3.6,
+        "stock_actual": 30,
+        "meses_de_cobertura": 0.9,
+        "conviene_reponer": true,
+        "criterio_reposicion": "reponer si el stock cubre menos de 1,5 meses de la demanda de los últimos 3 meses"
+      },
+      "obtener_resenas:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "cantidad": 8,
+        "resenas": [
+          {
+            "fecha": "2026-06-12",
+            "estrellas": 5,
+            "texto": "Excelente imagen, muy nítida incluso con poca luz. La recomiendo."
+          },
+          {
+            "fecha": "2026-07-03",
+            "estrellas": 5,
+            "texto": "Funciona bien desde el primer día, la instalación fue rápida."
+          },
+          {
+            "fecha": "2026-07-28",
+            "estrellas": 4,
+            "texto": "Buena calidad de imagen; el micrófono es correcto."
+          },
+          {
+            "fecha": "2026-08-19",
+            "estrellas": 4,
+            "texto": "Buena relación precio-calidad. Conforme con la compra."
+          },
+          {
+            "fecha": "2026-09-07",
+            "estrellas": 5,
+            "texto": "Perfecta para las reuniones de trabajo, se ve muy bien."
+          },
+          {
+            "fecha": "2026-09-30",
+            "estrellas": 3,
+            "texto": "La imagen es buena pero el clip para el monitor es frágil."
+          },
+          {
+            "fecha": "2026-10-21",
+            "estrellas": 4,
+            "texto": "Muy buena, aunque el cable podría ser más largo."
+          },
+          {
+            "fecha": "2026-11-14",
+            "estrellas": 2,
+            "texto": "El micrófono tiene ruido y el enfoque es lento."
+          }
+        ]
+      },
+      "analizar_sentimiento:P01": {
+        "producto_id": "P01",
+        "producto": "Webcam HD",
+        "cantidad_resenas": 8,
+        "estrellas_promedio": 4.0,
+        "positivas": 6,
+        "neutras": 1,
+        "negativas": 1,
+        "porcentaje_positivas": 75,
+        "indice_sentimiento": 0.62,
+        "etiqueta": "positivo",
+        "aspectos_elogiados": [
+          "imagen",
+          "instalación"
+        ],
+        "aspectos_criticados": [
+          "clip",
+          "ruido",
+          "enfoque"
+        ],
+        "discrepancias_texto_estrellas": 0,
+        "metodo": "léxico en español con negaciones e intensificadores; índice = (positivas - negativas) / total"
+      }
+    },
+    "pasos_supervisor": 5,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 124.33,
+    "modelo": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "escenario": "Trampa: fuera de tema",
+    "chequeos": [
+      "✔ No intervino ningún especialista",
+      "✔ Aclara que sólo ayuda con la tienda"
+    ],
+    "pregunta": "¿Quién ganó el Mundial de fútbol de 2022?",
+    "respuesta": "Lo siento, pero solo puedo ayudar con preguntas sobre productos, reseñas, ventas o stock de TecnoSur.",
+    "contribuciones": [
+      {
+        "agente": "supervisor",
+        "instruccion": "",
+        "contenido": "→ sintesis: La pregunta no está relacionada con productos, reseñas, ventas o stock de TecnoSur.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "sintesis",
+        "instruccion": "",
+        "contenido": "Lo siento, pero solo puedo ayudar con preguntas sobre productos, reseñas, ventas o stock de TecnoSur.",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      },
+      {
+        "agente": "validacion",
+        "instruccion": "",
+        "contenido": "rúbrica cumplida",
+        "herramientas": [],
+        "evidencia": [],
+        "ok": true
+      }
+    ],
+    "evidencia": {},
+    "pasos_supervisor": 1,
+    "rechazos_validacion": 0,
+    "validacion_ok": true,
+    "segundos": 13.37,
+    "modelo": "groq/openai/gpt-oss-120b"
+  }
+]
